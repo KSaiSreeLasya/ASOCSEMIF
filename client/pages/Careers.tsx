@@ -439,9 +439,9 @@ export default function Careers() {
                         Phone: +91 40-71553446
                       </p>
                       <p className="text-muted-foreground">
-                        Address: ASOCSEMI SOLUTIONS PVT LTD, Wework Rajupatha
-                        Summit, Rajupatha, Financial District, Hyderabad,
-                        Telangana 500032
+                        Address: ASOCSEMI SOLUTIONS PVT LTD, WeWork Rajapushpa Summit Rajapushpa Summit,
+                        Financial District, Hyderabad, Telangana 500032.
+
                       </p>
                     </div>
                   </div>
