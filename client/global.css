@@ -60,25 +60,25 @@
   /* Light theme only - no dark mode needed */
   .light {
     /* Same as root - ensuring light theme consistency */
-    --background: 150 20% 95%;
-    --foreground: 0 0% 10%;
-    --card: 150 15% 98%;
-    --card-foreground: 0 0% 10%;
-    --popover: 150 15% 98%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 150 40% 40%;
+    --background: 210 20% 95%;
+    --foreground: 210 80% 25%;
+    --card: 210 15% 98%;
+    --card-foreground: 210 80% 25%;
+    --popover: 210 15% 98%;
+    --popover-foreground: 210 80% 25%;
+    --primary: 210 70% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 150 15% 90%;
-    --secondary-foreground: 0 0% 15%;
-    --muted: 150 15% 90%;
-    --muted-foreground: 0 0% 35%;
-    --accent: 150 35% 50%;
+    --secondary: 210 20% 90%;
+    --secondary-foreground: 210 70% 30%;
+    --muted: 210 20% 90%;
+    --muted-foreground: 210 50% 45%;
+    --accent: 200 60% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 75% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 150 25% 85%;
-    --input: 150 20% 92%;
-    --ring: 150 40% 40%;
+    --border: 210 25% 85%;
+    --input: 210 20% 92%;
+    --ring: 210 70% 50%;
   }
 }
 
