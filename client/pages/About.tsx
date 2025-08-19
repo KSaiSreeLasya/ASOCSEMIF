@@ -192,6 +192,157 @@ export default function About() {
         </section>
       </Section>
 
+      {/* Companies We Work With */}
+      <Section>
+        <section className="py-20">
+          <div className="container mx-auto px-4 lg:px-8">
+            <div className="max-w-6xl mx-auto text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">
+                Companies We Work With
+              </h2>
+              <p className="text-lg text-black leading-relaxed mb-12 max-w-3xl mx-auto">
+                Our graduates work at leading technology companies and our training programs are trusted by
+                industry leaders worldwide.
+              </p>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 items-center">
+                {/* CAPGEMINI */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F2d35dd03a3f844f2ba426f2ad62e0a45?format=webp&width=800"
+                      alt="Capgemini Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">CAPGEMINI</p>
+                </div>
+
+                {/* HCL TECH */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fef9ffb8d7c444356935a1e6086b9f687?format=webp&width=800"
+                      alt="HCL Technologies Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">HCL TECH</p>
+                </div>
+
+                {/* TRUECHIP */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fd86fec28aed74d9487c8f3fedfb5583c?format=webp&width=800"
+                      alt="TrueChip Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">TRUECHIP</p>
+                </div>
+
+                {/* AEVA */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6c35a40cb5734f22987ae85316e89e8a?format=webp&width=800"
+                      alt="Aeva Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">AEVA</p>
+                </div>
+
+                {/* SMARTSOC */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F118af7902fdc4533a8fa22f1be9f1c84?format=webp&width=800"
+                      alt="SmartSoc Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">SMARTSOC</p>
+                </div>
+
+                {/* AMD */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fc3755ae89ce24881944cd0eef5ea471f?format=webp&width=800"
+                      alt="AMD Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">AMD</p>
+                </div>
+
+                {/* LEADSOC */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F292600500eea4fb19bd1e9034fa6b601?format=webp&width=800"
+                      alt="LeadSoc Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">LEADSOC</p>
+                </div>
+
+                {/* ANALOG DEVICES */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F04f39ce5525a452fa3da09ebe38378b2?format=webp&width=800"
+                      alt="Analog Devices Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">ANALOG DEVICES</p>
+                </div>
+
+                {/* QUALCOMM */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F4c14a21c68d34b5385481d57e0fa6066?format=webp&width=800"
+                      alt="Qualcomm Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">QUALCOMM</p>
+                </div>
+
+                {/* L&T */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F924c0adb9e904533919e88dee2dafc42?format=webp&width=800"
+                      alt="L&T Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">L&T</p>
+                </div>
+
+                {/* AXIADO */}
+                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover col-span-2 md:col-span-1">
+                  <div className="h-20 flex items-center justify-center mb-2">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6878d40817ef4be1ab94e11684555747?format=webp&width=800"
+                      alt="Axiado Logo"
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-black">AXIADO</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Section>
+
       {/* Training Section */}
       <Section>
         <section className="py-20 bg-card-bg">
