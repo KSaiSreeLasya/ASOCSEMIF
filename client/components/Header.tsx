@@ -53,7 +53,7 @@ export default function Header() {
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F9cb17e967f804ce2b909c6bc3232a9f0%2F8ee6d0821d4340c299bf526d740adcab?format=webp&width=200"
               alt="ASOCSEMI Logo"
-              className="h-12 lg:h-16 w-auto"
+              className="h-10 sm:h-12 lg:h-16 w-auto"
             />
           </div>
 
