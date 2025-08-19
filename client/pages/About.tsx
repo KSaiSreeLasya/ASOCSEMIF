@@ -207,15 +207,18 @@ export default function About() {
 
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 items-center">
                 {/* CAPGEMINI */}
-                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
+                <div
+                  className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-lg transition-all duration-500 hover:scale-105 hover:-translate-y-2 group animate-fade-in-up opacity-0"
+                  style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}
+                >
                   <div className="h-20 flex items-center justify-center mb-2">
                     <img
                       src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F2d35dd03a3f844f2ba426f2ad62e0a45?format=webp&width=800"
                       alt="Capgemini Logo"
-                      className="h-16 w-auto object-contain"
+                      className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
                     />
                   </div>
-                  <p className="text-sm font-medium text-black">CAPGEMINI</p>
+                  <p className="text-sm font-medium text-black group-hover:text-primary transition-colors duration-300">CAPGEMINI</p>
                 </div>
 
                 {/* HCL TECH */}
