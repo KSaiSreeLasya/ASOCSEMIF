@@ -120,8 +120,9 @@
   }
 
   .glow-effect {
-    box-shadow: 0 0 15px hsla(var(--sage-dark), 0.25),
-                0 0 30px hsla(var(--sage-dark), 0.1);
+    box-shadow:
+      0 0 15px hsla(var(--sage-dark), 0.25),
+      0 0 30px hsla(var(--sage-dark), 0.1);
   }
 
   .text-gradient {

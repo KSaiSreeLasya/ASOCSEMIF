@@ -10,7 +10,11 @@ const NotFound = () => {
 
   useEffect(() => {
     // Only log actual 404s, not external URL attempts
-    if (location.pathname && !location.pathname.includes('www.') && !location.pathname.includes('http')) {
+    if (
+      location.pathname &&
+      !location.pathname.includes("www.") &&
+      !location.pathname.includes("http")
+    ) {
       console.error(
         "404 Error: User attempted to access non-existent route:",
         location.pathname,
@@ -19,8 +23,9 @@ const NotFound = () => {
   }, [location.pathname]);
 
   // Check if the path looks like an external URL
-  const isExternalUrl = location.pathname?.includes('www.') || location.pathname?.includes('http');
-  const isAzorixUrl = location.pathname?.includes('azorixvlsi.com');
+  const isExternalUrl =
+    location.pathname?.includes("www.") || location.pathname?.includes("http");
+  const isAzorixUrl = location.pathname?.includes("azorixvlsi.com");
 
   return (
     <div className="min-h-screen bg-background">
@@ -34,9 +39,8 @@ const NotFound = () => {
             </h2>
             <p className="text-muted-foreground mb-6">
               {isExternalUrl
-                ? `It looks like you're trying to access an external website (${location.pathname.replace('/', '')}). This appears to be a different website than ours.`
-                : "Sorry, the page you're looking for doesn't exist or has been moved."
-              }
+                ? `It looks like you're trying to access an external website (${location.pathname.replace("/", "")}). This appears to be a different website than ours.`
+                : "Sorry, the page you're looking for doesn't exist or has been moved."}
             </p>
           </div>
 
@@ -50,8 +54,10 @@ const NotFound = () => {
 
             {isAzorixUrl && (
               <p className="text-sm text-muted-foreground mt-4">
-                <strong>Looking for Azorix VLSI?</strong><br />
-                You might want to visit their website directly by typing the URL in your browser's address bar.
+                <strong>Looking for Azorix VLSI?</strong>
+                <br />
+                You might want to visit their website directly by typing the URL
+                in your browser's address bar.
               </p>
             )}
 
@@ -72,16 +78,28 @@ const NotFound = () => {
           <div className="mt-8 p-4 bg-card rounded-lg border border-border-subtle">
             <h3 className="font-semibold text-foreground mb-2">Quick Links</h3>
             <div className="grid grid-cols-2 gap-2 text-sm">
-              <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link
+                to="/services"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
                 Services
               </Link>
-              <Link to="/careers" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link
+                to="/careers"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
                 Careers
               </Link>
-              <Link to="/vision" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link
+                to="/vision"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
                 Vision
               </Link>
-              <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link
+                to="/contact"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
                 Contact
               </Link>
             </div>

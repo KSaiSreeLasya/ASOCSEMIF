@@ -47,9 +47,21 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/company/anantha-software/", label: "LinkedIn" },
-    { icon: <Facebook className="w-5 h-5" />, href: "https://www.facebook.com/wix", label: "Facebook" },
-    { icon: <Twitter className="w-5 h-5" />, href: "https://x.com/wix", label: "Twitter" },
+    {
+      icon: <Linkedin className="w-5 h-5" />,
+      href: "https://www.linkedin.com/company/anantha-software/",
+      label: "LinkedIn",
+    },
+    {
+      icon: <Facebook className="w-5 h-5" />,
+      href: "https://www.facebook.com/wix",
+      label: "Facebook",
+    },
+    {
+      icon: <Twitter className="w-5 h-5" />,
+      href: "https://x.com/wix",
+      label: "Twitter",
+    },
   ];
 
   return (
@@ -85,7 +97,10 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <MapPin className="w-4 h-4 text-tech-blue" />
-                  <span>WeWork Rajapushpa Summit Rajapushpa Summit, Financial District, Hyderabad, Telangana 500032.</span>
+                  <span>
+                    WeWork Rajapushpa Summit Rajapushpa Summit, Financial
+                    District, Hyderabad, Telangana 500032.
+                  </span>
                 </div>
               </div>
 
@@ -144,8 +159,6 @@ export default function Footer() {
             <div className="text-muted-foreground text-sm">
               © {currentYear} ASOCSEMI. All rights reserved.
             </div>
-
-            
           </div>
         </div>
       </div>
