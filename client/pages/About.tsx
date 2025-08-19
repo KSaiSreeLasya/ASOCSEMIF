@@ -10,9 +10,9 @@ interface Company {
   alt: string;
 }
 
-function CompaniesCarousel() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+function CompaniesShowcase() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const companies: Company[] = [
     {
@@ -72,147 +72,145 @@ function CompaniesCarousel() {
     }
   ];
 
-  const nextCompany = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setActiveIndex((prev) => (prev + 1) % companies.length);
-    setTimeout(() => setIsAnimating(false), 600);
-  };
-
-  const prevCompany = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setActiveIndex((prev) => (prev - 1 + companies.length) % companies.length);
-    setTimeout(() => setIsAnimating(false), 600);
-  };
-
-  const selectCompany = (index: number) => {
-    if (isAnimating || index === activeIndex) return;
-    setIsAnimating(true);
-    setActiveIndex(index);
-    setTimeout(() => setIsAnimating(false), 600);
-  };
-
-  // Auto-rotate every 4 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      nextCompany();
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [isAnimating]);
-
-  const getPositionClass = (index: number) => {
-    const diff = (index - activeIndex + companies.length) % companies.length;
-    const total = companies.length;
-
-    if (diff === 0) return "scale-125 z-20 opacity-100 translate-y-0"; // Active center
-    if (diff === 1 || diff === total - 1) return "scale-90 z-10 opacity-80"; // Adjacent
-    if (diff === 2 || diff === total - 2) return "scale-75 z-5 opacity-60"; // Second level
-    return "scale-60 z-0 opacity-40"; // Background
-  };
-
-  const getRotationAngle = (index: number) => {
-    const diff = (index - activeIndex + companies.length) % companies.length;
-    const angleStep = 360 / companies.length;
-    return diff * angleStep;
-  };
-
   return (
     <Section>
-      <section className="py-20 bg-gradient-to-br from-background to-card-bg">
-        <div className="container mx-auto px-4 lg:px-8">
+      <section className="py-20 relative overflow-hidden">
+        {/* Animated background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-background via-card-bg to-background opacity-50"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,_hsla(var(--primary),0.1)_0%,_transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsla(var(--accent),0.05)_0%,_transparent_50%)]"></div>
+
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 animate-fade-in-up">
               Companies We Work With
             </h2>
-            <p className="text-lg text-black leading-relaxed mb-12 max-w-3xl mx-auto">
+            <p className="text-lg text-black leading-relaxed mb-16 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               Our graduates work at leading technology companies and our training programs are trusted by
               industry leaders worldwide.
             </p>
 
-            {/* Main Carousel Container */}
-            <div className="relative h-96 mb-12">
-              {/* Circular rotation container */}
-              <div className="relative w-full h-full flex items-center justify-center">
-                {companies.map((company, index) => {
-                  const angle = getRotationAngle(index);
-                  const radius = 140;
-                  const x = Math.cos((angle * Math.PI) / 180) * radius;
-                  const y = Math.sin((angle * Math.PI) / 180) * radius;
+            {/* Featured Company Display */}
+            <div className="mb-16 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <div className="bg-card/80 backdrop-blur-sm border border-border-subtle rounded-2xl p-8 max-w-md mx-auto relative overflow-hidden group">
+                {/* 3D depth effect background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute -inset-2 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>
 
-                  return (
-                    <div
-                      key={company.name}
-                      className={`absolute transition-all duration-700 ease-in-out cursor-pointer ${getPositionClass(index)} ${
-                        index === activeIndex ? 'animate-pulse' : ''
-                      }`}
+                <div className="relative z-10">
+                  <div className="h-32 flex items-center justify-center mb-6">
+                    <img
+                      src={companies[selectedIndex].logo}
+                      alt={companies[selectedIndex].alt}
+                      className="h-20 w-auto object-contain transition-all duration-500 group-hover:scale-110 group-hover:rotate-1"
                       style={{
-                        transform: `translate(${x}px, ${y}px) ${index === activeIndex ? 'rotate(360deg)' : `rotate(${angle}deg)`}`,
+                        filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.1))',
+                        transform: hoveredIndex === selectedIndex ? 'scale(1.05) rotateY(5deg)' : ''
                       }}
-                      onClick={() => selectCompany(index)}
-                    >
-                      <div className="bg-card border-2 border-border-subtle rounded-xl p-6 hover:border-primary transition-all duration-300 hover:shadow-xl group">
-                        <div className="h-20 flex items-center justify-center mb-3">
-                          <img
-                            src={company.logo}
-                            alt={company.alt}
-                            className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
-                          />
-                        </div>
-                        <p className="text-sm font-bold text-black group-hover:text-primary transition-colors duration-300">
-                          {company.name}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Navigation Controls */}
-              <button
-                onClick={prevCompany}
-                disabled={isAnimating}
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary/90 text-white p-3 rounded-full transition-all duration-300 hover:scale-110 disabled:opacity-50 z-30"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-
-              <button
-                onClick={nextCompany}
-                disabled={isAnimating}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary/90 text-white p-3 rounded-full transition-all duration-300 hover:scale-110 disabled:opacity-50 z-30"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-
-              {/* Center rotation indicator */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                <RotateCw className={`w-8 h-8 text-primary/30 ${isAnimating ? 'animate-spin' : ''}`} />
+                    />
+                  </div>
+                  <h3 className="text-2xl font-bold text-primary mb-2 group-hover:text-accent transition-colors duration-300">
+                    {companies[selectedIndex].name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    Trusted Industry Partner
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Company indicators */}
-            <div className="flex justify-center space-x-2 mb-8">
-              {companies.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => selectCompany(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    index === activeIndex
-                      ? 'bg-primary scale-125'
-                      : 'bg-primary/30 hover:bg-primary/60'
-                  }`}
-                />
+            {/* Companies Grid with 3D Effects */}
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              {companies.map((company, index) => (
+                <div
+                  key={company.name}
+                  className="group cursor-pointer"
+                  style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onClick={() => setSelectedIndex(index)}
+                >
+                  <div className={`
+                    relative p-6 rounded-xl transition-all duration-500 ease-out
+                    bg-card/60 backdrop-blur-sm border border-border-subtle
+                    hover:bg-card hover:border-primary/30
+                    ${selectedIndex === index ? 'ring-2 ring-primary/30 bg-card' : ''}
+                    ${hoveredIndex === index ? 'scale-105 -rotate-1' : ''}
+                    animate-fade-in-up opacity-0
+                  `}
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    transform: hoveredIndex === index
+                      ? 'translateY(-8px) rotateX(5deg) rotateY(5deg) scale(1.05)'
+                      : selectedIndex === index
+                        ? 'translateY(-2px) scale(1.02)'
+                        : '',
+                    boxShadow: hoveredIndex === index
+                      ? '0 20px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(59, 130, 246, 0.1)'
+                      : selectedIndex === index
+                        ? '0 10px 20px rgba(0,0,0,0.05)'
+                        : '0 2px 4px rgba(0,0,0,0.02)',
+                    animationFillMode: 'forwards'
+                  }}
+                >
+                  {/* Subtle gradient overlay for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                  {/* Logo container with floating animation */}
+                  <div className="relative z-10 h-16 flex items-center justify-center mb-3">
+                    <img
+                      src={company.logo}
+                      alt={company.alt}
+                      className="h-12 w-auto object-contain transition-all duration-300 group-hover:scale-110"
+                      style={{
+                        filter: hoveredIndex === index
+                          ? 'drop-shadow(0 8px 16px rgba(0,0,0,0.15)) saturate(1.1)'
+                          : 'drop-shadow(0 2px 4px rgba(0,0,0,0.05))',
+                        transform: hoveredIndex === index ? 'translateZ(10px)' : 'translateZ(0)'
+                      }}
+                    />
+                  </div>
+
+                  {/* Company name with subtle animation */}
+                  <p className={`
+                    text-xs font-semibold text-center transition-all duration-300
+                    ${selectedIndex === index ? 'text-primary' : 'text-black group-hover:text-primary'}
+                  `}>
+                    {company.name}
+                  </p>
+
+                  {/* Micro-interaction indicators */}
+                  <div className={`
+                    absolute -top-1 -right-1 w-3 h-3 rounded-full transition-all duration-300
+                    ${selectedIndex === index ? 'bg-primary scale-100' : 'bg-transparent scale-0'}
+                  `}></div>
+                </div>
+                </div>
               ))}
             </div>
 
-            {/* Featured company info */}
-            <div className="bg-card border border-border-subtle rounded-xl p-8 max-w-md mx-auto">
-              <h3 className="text-xl font-bold text-primary mb-2">Currently Featured</h3>
-              <p className="text-2xl font-bold text-black mb-4">{companies[activeIndex].name}</p>
-              <p className="text-muted-foreground">
-                One of our trusted industry partners where our graduates excel and contribute to innovative technology solutions.
-              </p>
+            {/* Navigation dots with 3D effect */}
+            <div className="flex justify-center space-x-3 mt-12 animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
+              {companies.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedIndex(index)}
+                  className={`
+                    relative w-3 h-3 rounded-full transition-all duration-300 group
+                    ${selectedIndex === index ? 'bg-primary scale-125' : 'bg-primary/30 hover:bg-primary/60'}
+                  `}
+                  style={{
+                    boxShadow: selectedIndex === index
+                      ? '0 4px 8px rgba(59, 130, 246, 0.3), inset 0 1px 2px rgba(255,255,255,0.3)'
+                      : '0 2px 4px rgba(0,0,0,0.1)',
+                  }}
+                >
+                  <div className={`
+                    absolute inset-0 rounded-full transition-all duration-300
+                    ${selectedIndex === index ? 'bg-gradient-to-t from-primary to-primary/80' : ''}
+                  `}></div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
