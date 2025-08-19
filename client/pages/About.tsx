@@ -227,7 +227,7 @@ export default function About() {
               </div>
 
               <Link
-                to="/services"
+                to="/www.azorixvlsi.com"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-lg text-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-2 group mx-auto"
               >
                 Learn About Our Training Programs
