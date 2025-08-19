@@ -1,8 +1,225 @@
 import { useEffect, useState, useRef } from "react";
-import { Award, Users, Lightbulb, Target, ChevronRight } from "lucide-react";
+import { Award, Users, Lightbulb, Target, ChevronRight, ChevronLeft, RotateCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+
+interface Company {
+  name: string;
+  logo: string;
+  alt: string;
+}
+
+function CompaniesCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const companies: Company[] = [
+    {
+      name: "CAPGEMINI",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F2d35dd03a3f844f2ba426f2ad62e0a45?format=webp&width=800",
+      alt: "Capgemini Logo"
+    },
+    {
+      name: "HCL TECH",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fef9ffb8d7c444356935a1e6086b9f687?format=webp&width=800",
+      alt: "HCL Technologies Logo"
+    },
+    {
+      name: "TRUECHIP",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fd86fec28aed74d9487c8f3fedfb5583c?format=webp&width=800",
+      alt: "TrueChip Logo"
+    },
+    {
+      name: "AEVA",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6c35a40cb5734f22987ae85316e89e8a?format=webp&width=800",
+      alt: "Aeva Logo"
+    },
+    {
+      name: "SMARTSOC",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F118af7902fdc4533a8fa22f1be9f1c84?format=webp&width=800",
+      alt: "SmartSoc Logo"
+    },
+    {
+      name: "AMD",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fc3755ae89ce24881944cd0eef5ea471f?format=webp&width=800",
+      alt: "AMD Logo"
+    },
+    {
+      name: "LEADSOC",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F292600500eea4fb19bd1e9034fa6b601?format=webp&width=800",
+      alt: "LeadSoc Logo"
+    },
+    {
+      name: "ANALOG DEVICES",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F04f39ce5525a452fa3da09ebe38378b2?format=webp&width=800",
+      alt: "Analog Devices Logo"
+    },
+    {
+      name: "QUALCOMM",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F4c14a21c68d34b5385481d57e0fa6066?format=webp&width=800",
+      alt: "Qualcomm Logo"
+    },
+    {
+      name: "L&T",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F924c0adb9e904533919e88dee2dafc42?format=webp&width=800",
+      alt: "L&T Logo"
+    },
+    {
+      name: "AXIADO",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6878d40817ef4be1ab94e11684555747?format=webp&width=800",
+      alt: "Axiado Logo"
+    }
+  ];
+
+  const nextCompany = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setActiveIndex((prev) => (prev + 1) % companies.length);
+    setTimeout(() => setIsAnimating(false), 600);
+  };
+
+  const prevCompany = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setActiveIndex((prev) => (prev - 1 + companies.length) % companies.length);
+    setTimeout(() => setIsAnimating(false), 600);
+  };
+
+  const selectCompany = (index: number) => {
+    if (isAnimating || index === activeIndex) return;
+    setIsAnimating(true);
+    setActiveIndex(index);
+    setTimeout(() => setIsAnimating(false), 600);
+  };
+
+  // Auto-rotate every 4 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextCompany();
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isAnimating]);
+
+  const getPositionClass = (index: number) => {
+    const diff = (index - activeIndex + companies.length) % companies.length;
+    const total = companies.length;
+
+    if (diff === 0) return "scale-125 z-20 opacity-100 translate-y-0"; // Active center
+    if (diff === 1 || diff === total - 1) return "scale-90 z-10 opacity-80"; // Adjacent
+    if (diff === 2 || diff === total - 2) return "scale-75 z-5 opacity-60"; // Second level
+    return "scale-60 z-0 opacity-40"; // Background
+  };
+
+  const getRotationAngle = (index: number) => {
+    const diff = (index - activeIndex + companies.length) % companies.length;
+    const angleStep = 360 / companies.length;
+    return diff * angleStep;
+  };
+
+  return (
+    <Section>
+      <section className="py-20 bg-gradient-to-br from-background to-card-bg">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">
+              Companies We Work With
+            </h2>
+            <p className="text-lg text-black leading-relaxed mb-12 max-w-3xl mx-auto">
+              Our graduates work at leading technology companies and our training programs are trusted by
+              industry leaders worldwide.
+            </p>
+
+            {/* Main Carousel Container */}
+            <div className="relative h-96 mb-12">
+              {/* Circular rotation container */}
+              <div className="relative w-full h-full flex items-center justify-center">
+                {companies.map((company, index) => {
+                  const angle = getRotationAngle(index);
+                  const radius = 140;
+                  const x = Math.cos((angle * Math.PI) / 180) * radius;
+                  const y = Math.sin((angle * Math.PI) / 180) * radius;
+
+                  return (
+                    <div
+                      key={company.name}
+                      className={`absolute transition-all duration-700 ease-in-out cursor-pointer ${getPositionClass(index)} ${
+                        index === activeIndex ? 'animate-pulse' : ''
+                      }`}
+                      style={{
+                        transform: `translate(${x}px, ${y}px) ${index === activeIndex ? 'rotate(360deg)' : `rotate(${angle}deg)`}`,
+                      }}
+                      onClick={() => selectCompany(index)}
+                    >
+                      <div className="bg-card border-2 border-border-subtle rounded-xl p-6 hover:border-primary transition-all duration-300 hover:shadow-xl group">
+                        <div className="h-20 flex items-center justify-center mb-3">
+                          <img
+                            src={company.logo}
+                            alt={company.alt}
+                            className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
+                        <p className="text-sm font-bold text-black group-hover:text-primary transition-colors duration-300">
+                          {company.name}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Navigation Controls */}
+              <button
+                onClick={prevCompany}
+                disabled={isAnimating}
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary/90 text-white p-3 rounded-full transition-all duration-300 hover:scale-110 disabled:opacity-50 z-30"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              <button
+                onClick={nextCompany}
+                disabled={isAnimating}
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-primary hover:bg-primary/90 text-white p-3 rounded-full transition-all duration-300 hover:scale-110 disabled:opacity-50 z-30"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+
+              {/* Center rotation indicator */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+                <RotateCw className={`w-8 h-8 text-primary/30 ${isAnimating ? 'animate-spin' : ''}`} />
+              </div>
+            </div>
+
+            {/* Company indicators */}
+            <div className="flex justify-center space-x-2 mb-8">
+              {companies.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => selectCompany(index)}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    index === activeIndex
+                      ? 'bg-primary scale-125'
+                      : 'bg-primary/30 hover:bg-primary/60'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Featured company info */}
+            <div className="bg-card border border-border-subtle rounded-xl p-8 max-w-md mx-auto">
+              <h3 className="text-xl font-bold text-primary mb-2">Currently Featured</h3>
+              <p className="text-2xl font-bold text-black mb-4">{companies[activeIndex].name}</p>
+              <p className="text-muted-foreground">
+                One of our trusted industry partners where our graduates excel and contribute to innovative technology solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Section>
+  );
+}
 
 interface SectionProps {
   children: React.ReactNode;
