@@ -266,17 +266,7 @@ export default function About() {
                   <p className="text-sm font-medium text-black">SMARTSOC</p>
                 </div>
 
-                {/* AMD */}
-                <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
-                  <div className="h-20 flex items-center justify-center mb-2">
-                    <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fc3755ae89ce24881944cd0eef5ea471f?format=webp&width=800"
-                      alt="AMD Logo"
-                      className="h-16 w-auto object-contain"
-                    />
-                  </div>
-                  <p className="text-sm font-medium text-black">AMD</p>
-                </div>
+               
 
                 {/* LEADSOC */}
                 <div className="text-center p-4 bg-card border border-border-subtle rounded-lg hover:shadow-md transition-all card-hover">
