@@ -8,32 +8,32 @@
    * Optimized for accessibility and readability
   */
   :root {
-    /* Main background - Light sage green from image */
-    --background: 150 20% 95%;
-    --foreground: 0 0% 10%;
+    /* Main background - Light blue */
+    --background: 210 20% 95%;
+    --foreground: 210 80% 25%;
 
     /* Card backgrounds - Slightly lighter for contrast */
-    --card: 150 15% 98%;
-    --card-foreground: 0 0% 10%;
+    --card: 210 15% 98%;
+    --card-foreground: 210 80% 25%;
 
     /* Popover backgrounds */
-    --popover: 150 15% 98%;
-    --popover-foreground: 0 0% 10%;
+    --popover: 210 15% 98%;
+    --popover-foreground: 210 80% 25%;
 
-    /* Primary - Medium sage green for buttons and highlights */
-    --primary: 150 40% 40%;
+    /* Primary - Medium blue for buttons and highlights */
+    --primary: 210 70% 50%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Very light sage green */
-    --secondary: 150 15% 90%;
-    --secondary-foreground: 0 0% 15%;
+    /* Secondary - Very light blue */
+    --secondary: 210 20% 90%;
+    --secondary-foreground: 210 70% 30%;
 
-    /* Muted - Light sage for subtle elements */
-    --muted: 150 15% 90%;
-    --muted-foreground: 0 0% 35%;
+    /* Muted - Light blue for subtle elements */
+    --muted: 210 20% 90%;
+    --muted-foreground: 210 50% 45%;
 
-    /* Accent - Slightly darker sage for highlights */
-    --accent: 150 35% 50%;
+    /* Accent - Slightly darker blue for highlights */
+    --accent: 200 60% 45%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive - Red for errors */
@@ -41,44 +41,44 @@
     --destructive-foreground: 0 0% 100%;
 
     /* Borders and inputs */
-    --border: 150 25% 85%;
-    --input: 150 20% 92%;
-    --ring: 150 40% 40%;
+    --border: 210 25% 85%;
+    --input: 210 20% 92%;
+    --ring: 210 70% 50%;
 
     --radius: 0.5rem;
 
     /* Custom colors for the design */
-    --tech-blue: 150 40% 40%;
-    --coral: 150 35% 50%;
-    --sage-light: 150 20% 95%;
-    --sage-medium: 150 25% 85%;
-    --sage-dark: 150 40% 40%;
-    --card-bg: 150 15% 98%;
-    --border-subtle: 150 25% 85%;
+    --tech-blue: 210 70% 50%;
+    --coral: 200 60% 45%;
+    --sage-light: 210 20% 95%;
+    --sage-medium: 210 25% 85%;
+    --sage-dark: 210 70% 40%;
+    --card-bg: 210 15% 98%;
+    --border-subtle: 210 25% 85%;
   }
 
   /* Light theme only - no dark mode needed */
   .light {
     /* Same as root - ensuring light theme consistency */
-    --background: 150 20% 95%;
-    --foreground: 0 0% 10%;
-    --card: 150 15% 98%;
-    --card-foreground: 0 0% 10%;
-    --popover: 150 15% 98%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 150 40% 40%;
+    --background: 210 20% 95%;
+    --foreground: 210 80% 25%;
+    --card: 210 15% 98%;
+    --card-foreground: 210 80% 25%;
+    --popover: 210 15% 98%;
+    --popover-foreground: 210 80% 25%;
+    --primary: 210 70% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 150 15% 90%;
-    --secondary-foreground: 0 0% 15%;
-    --muted: 150 15% 90%;
-    --muted-foreground: 0 0% 35%;
-    --accent: 150 35% 50%;
+    --secondary: 210 20% 90%;
+    --secondary-foreground: 210 70% 30%;
+    --muted: 210 20% 90%;
+    --muted-foreground: 210 50% 45%;
+    --accent: 200 60% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 75% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 150 25% 85%;
-    --input: 150 20% 92%;
-    --ring: 150 40% 40%;
+    --border: 210 25% 85%;
+    --input: 210 20% 92%;
+    --ring: 210 70% 50%;
   }
 }
 
@@ -120,8 +120,9 @@
   }
 
   .glow-effect {
-    box-shadow: 0 0 15px hsla(var(--sage-dark), 0.25),
-                0 0 30px hsla(var(--sage-dark), 0.1);
+    box-shadow:
+      0 0 15px hsla(var(--sage-dark), 0.25),
+      0 0 30px hsla(var(--sage-dark), 0.1);
   }
 
   .text-gradient {

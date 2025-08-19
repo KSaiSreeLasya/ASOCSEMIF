@@ -1,8 +1,260 @@
 import { useEffect, useState, useRef } from "react";
-import { Award, Users, Lightbulb, Target, ChevronRight } from "lucide-react";
+import {
+  Award,
+  Users,
+  Lightbulb,
+  Target,
+  ChevronRight,
+  ChevronLeft,
+  RotateCw,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+
+interface Company {
+  name: string;
+  logo: string;
+  alt: string;
+}
+
+function CompaniesShowcase() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const companies: Company[] = [
+    {
+      name: "CAPGEMINI",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F2d35dd03a3f844f2ba426f2ad62e0a45?format=webp&width=800",
+      alt: "Capgemini Logo",
+    },
+    {
+      name: "HCL TECH",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fef9ffb8d7c444356935a1e6086b9f687?format=webp&width=800",
+      alt: "HCL Technologies Logo",
+    },
+    {
+      name: "TRUECHIP",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fd86fec28aed74d9487c8f3fedfb5583c?format=webp&width=800",
+      alt: "TrueChip Logo",
+    },
+    {
+      name: "AEVA",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6c35a40cb5734f22987ae85316e89e8a?format=webp&width=800",
+      alt: "Aeva Logo",
+    },
+    {
+      name: "SMARTSOC",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F118af7902fdc4533a8fa22f1be9f1c84?format=webp&width=800",
+      alt: "SmartSoc Logo",
+    },
+    {
+      name: "AMD",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2Fc3755ae89ce24881944cd0eef5ea471f?format=webp&width=800",
+      alt: "AMD Logo",
+    },
+    {
+      name: "LEADSOC",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F292600500eea4fb19bd1e9034fa6b601?format=webp&width=800",
+      alt: "LeadSoc Logo",
+    },
+    {
+      name: "ANALOG DEVICES",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F04f39ce5525a452fa3da09ebe38378b2?format=webp&width=800",
+      alt: "Analog Devices Logo",
+    },
+    {
+      name: "QUALCOMM",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F4c14a21c68d34b5385481d57e0fa6066?format=webp&width=800",
+      alt: "Qualcomm Logo",
+    },
+    {
+      name: "L&T",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F924c0adb9e904533919e88dee2dafc42?format=webp&width=800",
+      alt: "L&T Logo",
+    },
+    {
+      name: "AXIADO",
+      logo: "https://cdn.builder.io/api/v1/image/assets%2F07ba826074254d3191a55ee32e800a58%2F6878d40817ef4be1ab94e11684555747?format=webp&width=800",
+      alt: "Axiado Logo",
+    },
+  ];
+
+  return (
+    <Section>
+      <section className="py-20 relative overflow-hidden">
+        {/* Animated background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-background via-card-bg to-background opacity-50"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,_hsla(var(--primary),0.1)_0%,_transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,_hsla(var(--accent),0.05)_0%,_transparent_50%)]"></div>
+
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6 animate-fade-in-up">
+              Companies We Work With
+            </h2>
+            <p
+              className="text-lg text-black leading-relaxed mb-16 max-w-3xl mx-auto animate-fade-in-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Our graduates work at leading technology companies and our
+              training programs are trusted by industry leaders worldwide.
+            </p>
+
+            {/* Featured Company Display */}
+            <div
+              className="mb-16 animate-fade-in-up"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <div className="bg-card/80 backdrop-blur-sm border border-border-subtle rounded-2xl p-8 max-w-md mx-auto relative overflow-hidden group">
+                {/* 3D depth effect background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute -inset-2 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>
+
+                <div className="relative z-10">
+                  <div className="h-32 flex items-center justify-center mb-6">
+                    <img
+                      src={companies[selectedIndex].logo}
+                      alt={companies[selectedIndex].alt}
+                      className="h-20 w-auto object-contain transition-all duration-500 group-hover:scale-110 group-hover:rotate-1"
+                      style={{
+                        filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.1))",
+                        transform:
+                          hoveredIndex === selectedIndex
+                            ? "scale(1.05) rotateY(5deg)"
+                            : "",
+                      }}
+                    />
+                  </div>
+                  <h3 className="text-2xl font-bold text-primary mb-2 group-hover:text-accent transition-colors duration-300">
+                    {companies[selectedIndex].name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    Trusted Industry Partner
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Companies Grid with 3D Effects */}
+            <div
+              className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 animate-fade-in-up"
+              style={{ animationDelay: "0.6s" }}
+            >
+              {companies.map((company, index) => (
+                <div
+                  key={company.name}
+                  className="group cursor-pointer"
+                  style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onClick={() => setSelectedIndex(index)}
+                >
+                  <div
+                    className={`
+                    relative p-6 rounded-xl transition-all duration-500 ease-out
+                    bg-card/60 backdrop-blur-sm border border-border-subtle
+                    hover:bg-card hover:border-primary/30
+                    ${selectedIndex === index ? "ring-2 ring-primary/30 bg-card" : ""}
+                    ${hoveredIndex === index ? "scale-105 -rotate-1" : ""}
+                    animate-fade-in-up opacity-0
+                  `}
+                    style={{
+                      transformStyle: "preserve-3d",
+                      transform:
+                        hoveredIndex === index
+                          ? "translateY(-8px) rotateX(5deg) rotateY(5deg) scale(1.05)"
+                          : selectedIndex === index
+                            ? "translateY(-2px) scale(1.02)"
+                            : "",
+                      boxShadow:
+                        hoveredIndex === index
+                          ? "0 20px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(59, 130, 246, 0.1)"
+                          : selectedIndex === index
+                            ? "0 10px 20px rgba(0,0,0,0.05)"
+                            : "0 2px 4px rgba(0,0,0,0.02)",
+                      animationFillMode: "forwards",
+                    }}
+                  >
+                    {/* Subtle gradient overlay for depth */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                    {/* Logo container with floating animation */}
+                    <div className="relative z-10 h-16 flex items-center justify-center mb-3">
+                      <img
+                        src={company.logo}
+                        alt={company.alt}
+                        className="h-12 w-auto object-contain transition-all duration-300 group-hover:scale-110"
+                        style={{
+                          filter:
+                            hoveredIndex === index
+                              ? "drop-shadow(0 8px 16px rgba(0,0,0,0.15)) saturate(1.1)"
+                              : "drop-shadow(0 2px 4px rgba(0,0,0,0.05))",
+                          transform:
+                            hoveredIndex === index
+                              ? "translateZ(10px)"
+                              : "translateZ(0)",
+                        }}
+                      />
+                    </div>
+
+                    {/* Company name with subtle animation */}
+                    <p
+                      className={`
+                    text-xs font-semibold text-center transition-all duration-300
+                    ${selectedIndex === index ? "text-primary" : "text-black group-hover:text-primary"}
+                  `}
+                    >
+                      {company.name}
+                    </p>
+
+                    {/* Micro-interaction indicators */}
+                    <div
+                      className={`
+                    absolute -top-1 -right-1 w-3 h-3 rounded-full transition-all duration-300
+                    ${selectedIndex === index ? "bg-primary scale-100" : "bg-transparent scale-0"}
+                  `}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Navigation dots with 3D effect */}
+            <div
+              className="flex justify-center space-x-3 mt-12 animate-fade-in-up"
+              style={{ animationDelay: "1.2s" }}
+            >
+              {companies.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedIndex(index)}
+                  className={`
+                    relative w-3 h-3 rounded-full transition-all duration-300 group
+                    ${selectedIndex === index ? "bg-primary scale-125" : "bg-primary/30 hover:bg-primary/60"}
+                  `}
+                  style={{
+                    boxShadow:
+                      selectedIndex === index
+                        ? "0 4px 8px rgba(59, 130, 246, 0.3), inset 0 1px 2px rgba(255,255,255,0.3)"
+                        : "0 2px 4px rgba(0,0,0,0.1)",
+                  }}
+                >
+                  <div
+                    className={`
+                    absolute inset-0 rounded-full transition-all duration-300
+                    ${selectedIndex === index ? "bg-gradient-to-t from-primary to-primary/80" : ""}
+                  `}
+                  ></div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </Section>
+  );
+}
 
 interface SectionProps {
   children: React.ReactNode;
@@ -192,6 +444,9 @@ export default function About() {
         </section>
       </Section>
 
+      {/* Companies We Work With - 3D Microinteractions */}
+      <CompaniesShowcase />
+
       {/* Training Section */}
       <Section>
         <section className="py-20 bg-card-bg">
@@ -227,7 +482,8 @@ export default function About() {
               </div>
 
               <Link
-                to="/services"
+                href
+                to="https://www.azorixvlsi.com/"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-lg text-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-2 group mx-auto"
               >
                 Learn About Our Training Programs

@@ -148,9 +148,10 @@ export default function Contact() {
                         Office
                       </h3>
                       <p className="text-foreground/70">
-                        Wework Rajupatha
-                        Summit, Rajupatha, Financial District, Hyderabad,
-                        Telangana 500032
+                        WeWork Rajapushpa Summit Rajapushpa Summit,
+                        Financial District,
+                        Hyderabad, Telangana 500032.
+
                       </p>
                     </div>
                   </div>

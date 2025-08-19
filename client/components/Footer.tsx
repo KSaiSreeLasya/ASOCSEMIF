@@ -47,9 +47,21 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/company/anantha-software/", label: "LinkedIn" },
-    { icon: <Facebook className="w-5 h-5" />, href: "https://www.facebook.com/wix", label: "Facebook" },
-    { icon: <Twitter className="w-5 h-5" />, href: "https://x.com/wix", label: "Twitter" },
+    {
+      icon: <Linkedin className="w-5 h-5" />,
+      href: "https://www.linkedin.com/company/anantha-software/",
+      label: "LinkedIn",
+    },
+    {
+      icon: <Facebook className="w-5 h-5" />,
+      href: "https://www.facebook.com/wix",
+      label: "Facebook",
+    },
+    {
+      icon: <Twitter className="w-5 h-5" />,
+      href: "https://x.com/wix",
+      label: "Twitter",
+    },
   ];
 
   return (
@@ -60,8 +72,12 @@ export default function Footer() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
             {/* Company Info */}
             <div>
-              <div className="text-2xl font-bold text-gradient mb-6">
-                ASOCSEMI
+              <div className="mb-6">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F9cb17e967f804ce2b909c6bc3232a9f0%2F8ee6d0821d4340c299bf526d740adcab?format=webp&width=200"
+                  alt="ASOCSEMI Logo"
+                  className="h-20 sm:h-24 lg:h-28 w-auto"
+                />
               </div>
               <p className="text-muted-foreground mb-6 max-w-md">
                 Leading provider of integrated technology solutions for
@@ -81,7 +97,10 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <MapPin className="w-4 h-4 text-tech-blue" />
-                  <span>WeWork Rajapushpa Summit Rajapushpa Summit, Financial District, Hyderabad, Telangana 500032.</span>
+                  <span>
+                    WeWork Rajapushpa Summit Rajapushpa Summit, Financial
+                    District, Hyderabad, Telangana 500032.
+                  </span>
                 </div>
               </div>
 
@@ -140,8 +159,6 @@ export default function Footer() {
             <div className="text-muted-foreground text-sm">
               © {currentYear} ASOCSEMI. All rights reserved.
             </div>
-
-            
           </div>
         </div>
       </div>
