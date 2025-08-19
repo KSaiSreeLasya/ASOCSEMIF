@@ -407,8 +407,8 @@ export default function About() {
         </section>
       </Section>
 
-      {/* Companies We Work With - Interactive Carousel */}
-      <CompaniesCarousel />
+      {/* Companies We Work With - 3D Microinteractions */}
+      <CompaniesShowcase />
 
       {/* Training Section */}
       <Section>
