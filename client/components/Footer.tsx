@@ -60,8 +60,12 @@ export default function Footer() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
             {/* Company Info */}
             <div>
-              <div className="text-2xl font-bold text-gradient mb-6">
-                ASOCSEMI
+              <div className="mb-6">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F9cb17e967f804ce2b909c6bc3232a9f0%2F8ee6d0821d4340c299bf526d740adcab?format=webp&width=200"
+                  alt="ASOCSEMI Logo"
+                  className="h-10 lg:h-12 w-auto"
+                />
               </div>
               <p className="text-muted-foreground mb-6 max-w-md">
                 Leading provider of integrated technology solutions for
